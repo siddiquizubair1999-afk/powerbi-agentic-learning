@@ -1,0 +1,268 @@
+{
+  "version": "1.0",
+  "conceptualSchemaSettings": {},
+  "queries": [
+    {
+      "name": "Territory Lookup",
+      "lineageTag": "deeab4ac-71f1-4116-b70a-504ffe1d10e8",
+      "navigationStepName": "Navigation",
+      "text": [
+        "let",
+        "    Source = Csv.Document(File.Contents(\"C:\\Users\\zubai\\Documents\\OneDrive_1_11-24-2024\\AdventureWorks Raw Data\\AdventureWorks Raw Data\\AdventureWorks Territory Lookup.csv\"),[Delimiter=\",\", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),",
+        "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+        "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"SalesTerritoryKey\", Int64.Type}, {\"Region\", type text}, {\"Country\", type text}, {\"Continent\", type text}})",
+        "in",
+        "    #\"Changed Type\""
+      ],
+      "isDirectQuery": false,
+      "lastLoadedAsTableFormulaText": "{\"IncludesReferencedQueries\":false,\"RootFormulaText\":\"let\\n    Source = Csv.Document(File.Contents(\\\"C:\\\\Users\\\\zubai\\\\Documents\\\\OneDrive_1_11-24-2024\\\\AdventureWorks Raw Data\\\\AdventureWorks Raw Data\\\\AdventureWorks Territory Lookup.csv\\\"),[Delimiter=\\\",\\\", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),\\n    #\\\"Promoted Headers\\\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\\n    #\\\"Changed Type\\\" = Table.TransformColumnTypes(#\\\"Promoted Headers\\\",{{\\\"SalesTerritoryKey\\\", Int64.Type}, {\\\"Region\\\", type text}, {\\\"Country\\\", type text}, {\\\"Continent\\\", type text}})\\nin\\n    #\\\"Changed Type\\\"\",\"ReferencedQueriesFormulaText\":{}}",
+      "loadAsTableDisabled": false,
+      "resultType": "Table",
+      "isHidden": false
+    },
+    {
+      "name": "Product Lookup",
+      "lineageTag": "17cf43f1-5cfc-4b38-8cb2-a563b3cd3d70",
+      "navigationStepName": "Navigation",
+      "text": [
+        "let",
+        "    Source = Csv.Document(File.Contents(\"C:\\Users\\zubai\\Documents\\OneDrive_1_11-24-2024\\AdventureWorks Raw Data\\AdventureWorks Raw Data\\AdventureWorks Product Lookup.csv\"),[Delimiter=\",\", Columns=11, Encoding=1252, QuoteStyle=QuoteStyle.None]),",
+        "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+        "    #\"Changed Type to Currence\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"ProductKey\", Int64.Type}, {\"ProductSubcategoryKey\", Int64.Type}, {\"ProductSKU\", type text}, {\"ProductName\", type text}, {\"ModelName\", type text}, {\"ProductDescription\", type text}, {\"ProductColor\", type text}, {\"ProductSize\", type text}, {\"ProductStyle\", type text}, {\"ProductCost\", Currency.Type}, {\"ProductPrice\", Currency.Type}}),",
+        "    #\"Inserted Text Before Delimiter\" = Table.AddColumn(#\"Changed Type to Currence\", \"Text Before Delimiter\", each Text.BeforeDelimiter([ProductSKU], \"-\", 1), type text),",
+        "    #\"Renamed Columns\" = Table.RenameColumns(#\"Inserted Text Before Delimiter\",{{\"Text Before Delimiter\", \"SKU Tpe\"}}),",
+        "    #\"Replaced Value\" = Table.ReplaceValue(#\"Renamed Columns\",\"0\",\"NA\",Replacer.ReplaceText,{\"ProductStyle\"}),",
+        "    #\"Inserted Multiplication\" = Table.AddColumn(#\"Replaced Value\", \"Multiplication\", each [ProductPrice] * 0.9, Currency.Type),",
+        "    #\"Renamed Columns1\" = Table.RenameColumns(#\"Inserted Multiplication\",{{\"Multiplication\", \"Discount Price\"}})",
+        "in",
+        "    #\"Renamed Columns1\""
+      ],
+      "isDirectQuery": false,
+      "lastLoadedAsTableFormulaText": "{\"IncludesReferencedQueries\":false,\"RootFormulaText\":\"let\\n    Source = Csv.Document(File.Contents(\\\"C:\\\\Users\\\\zubai\\\\Documents\\\\OneDrive_1_11-24-2024\\\\AdventureWorks Raw Data\\\\AdventureWorks Raw Data\\\\AdventureWorks Product Lookup.csv\\\"),[Delimiter=\\\",\\\", Columns=11, Encoding=1252, QuoteStyle=QuoteStyle.None]),\\n    #\\\"Promoted Headers\\\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\\n    #\\\"Changed Type to Currence\\\" = Table.TransformColumnTypes(#\\\"Promoted Headers\\\",{{\\\"ProductKey\\\", Int64.Type}, {\\\"ProductSubcategoryKey\\\", Int64.Type}, {\\\"ProductSKU\\\", type text}, {\\\"ProductName\\\", type text}, {\\\"ModelName\\\", type text}, {\\\"ProductDescription\\\", type text}, {\\\"ProductColor\\\", type text}, {\\\"ProductSize\\\", type text}, {\\\"ProductStyle\\\", type text}, {\\\"ProductCost\\\", Currency.Type}, {\\\"ProductPrice\\\", Currency.Type}}),\\n    #\\\"Inserted Text Before Delimiter\\\" = Table.AddColumn(#\\\"Changed Type to Currence\\\", \\\"Text Before Delimiter\\\", each Text.BeforeDelimiter([ProductSKU], \\\"-\\\", 1), type text),\\n    #\\\"Renamed Columns\\\" = Table.RenameColumns(#\\\"Inserted Text Before Delimiter\\\",{{\\\"Text Before Delimiter\\\", \\\"SKU Tpe\\\"}}),\\n    #\\\"Replaced Value\\\" = Table.ReplaceValue(#\\\"Renamed Columns\\\",\\\"0\\\",\\\"NA\\\",Replacer.ReplaceText,{\\\"ProductStyle\\\"}),\\n    #\\\"Inserted Multiplication\\\" = Table.AddColumn(#\\\"Replaced Value\\\", \\\"Multiplication\\\", each [ProductPrice] * 0.9, Currency.Type),\\n    #\\\"Renamed Columns1\\\" = Table.RenameColumns(#\\\"Inserted Multiplication\\\",{{\\\"Multiplication\\\", \\\"Discount Price\\\"}})\\nin\\n    #\\\"Renamed Columns1\\\"\",\"ReferencedQueriesFormulaText\":{}}",
+      "loadAsTableDisabled": false,
+      "resultType": "Table",
+      "isHidden": false
+    },
+    {
+      "name": "Product Categories Lookup",
+      "lineageTag": "34a99fe8-890a-4398-a846-940c6074e33d",
+      "navigationStepName": "Navigation",
+      "text": [
+        "let",
+        "    Source = Csv.Document(File.Contents(\"C:\\Users\\zubai\\Documents\\OneDrive_1_11-24-2024\\AdventureWorks Raw Data\\AdventureWorks Raw Data\\AdventureWorks Product Categories Lookup.csv\"),[Delimiter=\",\", Columns=2, Encoding=1252, QuoteStyle=QuoteStyle.None]),",
+        "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+        "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"ProductCategoryKey\", Int64.Type}, {\"CategoryName\", type text}})",
+        "in",
+        "    #\"Changed Type\""
+      ],
+      "isDirectQuery": false,
+      "lastLoadedAsTableFormulaText": "{\"IncludesReferencedQueries\":false,\"RootFormulaText\":\"let\\n    Source = Csv.Document(File.Contents(\\\"C:\\\\Users\\\\zubai\\\\Documents\\\\OneDrive_1_11-24-2024\\\\AdventureWorks Raw Data\\\\AdventureWorks Raw Data\\\\AdventureWorks Product Categories Lookup.csv\\\"),[Delimiter=\\\",\\\", Columns=2, Encoding=1252, QuoteStyle=QuoteStyle.None]),\\n    #\\\"Promoted Headers\\\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\\n    #\\\"Changed Type\\\" = Table.TransformColumnTypes(#\\\"Promoted Headers\\\",{{\\\"ProductCategoryKey\\\", Int64.Type}, {\\\"CategoryName\\\", type text}})\\nin\\n    #\\\"Changed Type\\\"\",\"ReferencedQueriesFormulaText\":{}}",
+      "loadAsTableDisabled": false,
+      "resultType": "Table",
+      "isHidden": false
+    },
+    {
+      "name": "Product Subcategories Lookup",
+      "lineageTag": "589f6ee1-4c94-4f71-84af-8407607571ad",
+      "navigationStepName": "Navigation",
+      "text": [
+        "let",
+        "    Source = Csv.Document(File.Contents(\"C:\\Users\\zubai\\Documents\\OneDrive_1_11-24-2024\\AdventureWorks Raw Data\\AdventureWorks Raw Data\\AdventureWorks Product Subcategories Lookup.csv\"),[Delimiter=\",\", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),",
+        "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+        "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"ProductSubcategoryKey\", Int64.Type}, {\"SubcategoryName\", type text}, {\"ProductCategoryKey\", Int64.Type}})",
+        "in",
+        "    #\"Changed Type\""
+      ],
+      "isDirectQuery": false,
+      "lastLoadedAsTableFormulaText": "{\"IncludesReferencedQueries\":false,\"RootFormulaText\":\"let\\n    Source = Csv.Document(File.Contents(\\\"C:\\\\Users\\\\zubai\\\\Documents\\\\OneDrive_1_11-24-2024\\\\AdventureWorks Raw Data\\\\AdventureWorks Raw Data\\\\AdventureWorks Product Subcategories Lookup.csv\\\"),[Delimiter=\\\",\\\", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),\\n    #\\\"Promoted Headers\\\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\\n    #\\\"Changed Type\\\" = Table.TransformColumnTypes(#\\\"Promoted Headers\\\",{{\\\"ProductSubcategoryKey\\\", Int64.Type}, {\\\"SubcategoryName\\\", type text}, {\\\"ProductCategoryKey\\\", Int64.Type}})\\nin\\n    #\\\"Changed Type\\\"\",\"ReferencedQueriesFormulaText\":{}}",
+      "loadAsTableDisabled": false,
+      "resultType": "Table",
+      "isHidden": false
+    },
+    {
+      "name": "Customer Lookup",
+      "lineageTag": "42b05cc5-5c70-4965-8685-d512559d7289",
+      "navigationStepName": "Navigation",
+      "text": [
+        "let",
+        "    Source = Csv.Document(File.Contents(\"C:\\Users\\zubai\\Documents\\OneDrive_1_11-24-2024\\AdventureWorks Raw Data\\AdventureWorks Raw Data\\AdventureWorks Customer Lookup.csv\"),[Delimiter=\",\", Columns=13, Encoding=1252, QuoteStyle=QuoteStyle.None]),",
+        "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+        "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"CustomerKey\", Int64.Type}, {\"Prefix\", type text}, {\"FirstName\", type text}, {\"LastName\", type text}, {\"BirthDate\", type date}, {\"MaritalStatus\", type text}, {\"Gender\", type text}, {\"EmailAddress\", type text}, {\"AnnualIncome\", Int64.Type}, {\"TotalChildren\", Int64.Type}, {\"EducationLevel\", type text}, {\"Occupation\", type text}, {\"HomeOwner\", type text}}),",
+        "    #\"Removed Errors\" = Table.RemoveRowsWithErrors(#\"Changed Type\", {\"CustomerKey\"}),",
+        "    #\"Filtered Rows\" = Table.SelectRows(#\"Removed Errors\", each [CustomerKey] <> null and [CustomerKey] <> \"\"),",
+        "    #\"Filtered Rows1\" = Table.SelectRows(#\"Filtered Rows\", each [Prefix] <> null and [Prefix] <> \"\"),",
+        "    #\"Capitalized Each Word\" = Table.TransformColumns(#\"Filtered Rows1\",{{\"Prefix\", Text.Proper, type text}, {\"FirstName\", Text.Proper, type text}, {\"LastName\", Text.Proper, type text}}),",
+        "    #\"Inserted Merged Column\" = Table.AddColumn(#\"Capitalized Each Word\", \"Full Name\", each Text.Combine({[Prefix], [FirstName], [LastName]}, \" \"), type text),",
+        "    #\"Duplicated Column\" = Table.DuplicateColumn(#\"Inserted Merged Column\", \"EmailAddress\", \"EmailAddress - Copy\"),",
+        "    #\"Renamed Columns\" = Table.RenameColumns(#\"Duplicated Column\",{{\"EmailAddress - Copy\", \"Domain Name\"}}),",
+        "    #\"Extracted Text After Delimiter\" = Table.TransformColumns(#\"Renamed Columns\", {{\"Domain Name\", each Text.AfterDelimiter(_, \"@\"), type text}}),",
+        "    #\"Extracted Text Before Delimiter\" = Table.TransformColumns(#\"Extracted Text After Delimiter\", {{\"Domain Name\", each Text.BeforeDelimiter(_, \".\"), type text}}),",
+        "    #\"Replaced Value\" = Table.ReplaceValue(#\"Extracted Text Before Delimiter\",\"-\",\" \",Replacer.ReplaceText,{\"Domain Name\"}),",
+        "    #\"Capitalized Each Word1\" = Table.TransformColumns(#\"Replaced Value\",{{\"Domain Name\", Text.Proper, type text}})",
+        "in",
+        "    #\"Capitalized Each Word1\""
+      ],
+      "isDirectQuery": false,
+      "lastLoadedAsTableFormulaText": "{\"IncludesReferencedQueries\":false,\"RootFormulaText\":\"let\\n    Source = Csv.Document(File.Contents(\\\"C:\\\\Users\\\\zubai\\\\Documents\\\\OneDrive_1_11-24-2024\\\\AdventureWorks Raw Data\\\\AdventureWorks Raw Data\\\\AdventureWorks Customer Lookup.csv\\\"),[Delimiter=\\\",\\\", Columns=13, Encoding=1252, QuoteStyle=QuoteStyle.None]),\\n    #\\\"Promoted Headers\\\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\\n    #\\\"Changed Type\\\" = Table.TransformColumnTypes(#\\\"Promoted Headers\\\",{{\\\"CustomerKey\\\", Int64.Type}, {\\\"Prefix\\\", type text}, {\\\"FirstName\\\", type text}, {\\\"LastName\\\", type text}, {\\\"BirthDate\\\", type date}, {\\\"MaritalStatus\\\", type text}, {\\\"Gender\\\", type text}, {\\\"EmailAddress\\\", type text}, {\\\"AnnualIncome\\\", Int64.Type}, {\\\"TotalChildren\\\", Int64.Type}, {\\\"EducationLevel\\\", type text}, {\\\"Occupation\\\", type text}, {\\\"HomeOwner\\\", type text}}),\\n    #\\\"Removed Errors\\\" = Table.RemoveRowsWithErrors(#\\\"Changed Type\\\", {\\\"CustomerKey\\\"}),\\n    #\\\"Filtered Rows\\\" = Table.SelectRows(#\\\"Removed Errors\\\", each [CustomerKey] <> null and [CustomerKey] <> \\\"\\\"),\\n    #\\\"Filtered Rows1\\\" = Table.SelectRows(#\\\"Filtered Rows\\\", each [Prefix] <> null and [Prefix] <> \\\"\\\"),\\n    #\\\"Capitalized Each Word\\\" = Table.TransformColumns(#\\\"Filtered Rows1\\\",{{\\\"Prefix\\\", Text.Proper, type text}, {\\\"FirstName\\\", Text.Proper, type text}, {\\\"LastName\\\", Text.Proper, type text}}),\\n    #\\\"Inserted Merged Column\\\" = Table.AddColumn(#\\\"Capitalized Each Word\\\", \\\"Full Name\\\", each Text.Combine({[Prefix], [FirstName], [LastName]}, \\\" \\\"), type text),\\n    #\\\"Duplicated Column\\\" = Table.DuplicateColumn(#\\\"Inserted Merged Column\\\", \\\"EmailAddress\\\", \\\"EmailAddress - Copy\\\"),\\n    #\\\"Renamed Columns\\\" = Table.RenameColumns(#\\\"Duplicated Column\\\",{{\\\"EmailAddress - Copy\\\", \\\"Domain Name\\\"}}),\\n    #\\\"Extracted Text After Delimiter\\\" = Table.TransformColumns(#\\\"Renamed Columns\\\", {{\\\"Domain Name\\\", each Text.AfterDelimiter(_, \\\"@\\\"), type text}}),\\n    #\\\"Extracted Text Before Delimiter\\\" = Table.TransformColumns(#\\\"Extracted Text After Delimiter\\\", {{\\\"Domain Name\\\", each Text.BeforeDelimiter(_, \\\".\\\"), type text}}),\\n    #\\\"Replaced Value\\\" = Table.ReplaceValue(#\\\"Extracted Text Before Delimiter\\\",\\\"-\\\",\\\" \\\",Replacer.ReplaceText,{\\\"Domain Name\\\"}),\\n    #\\\"Capitalized Each Word1\\\" = Table.TransformColumns(#\\\"Replaced Value\\\",{{\\\"Domain Name\\\", Text.Proper, type text}})\\nin\\n    #\\\"Capitalized Each Word1\\\"\",\"ReferencedQueriesFormulaText\":{}}",
+      "loadAsTableDisabled": false,
+      "resultType": "Table",
+      "isHidden": false
+    },
+    {
+      "name": "Calendar Lookup",
+      "lineageTag": "56ef3e02-036c-47ad-80c7-f526e1415744",
+      "navigationStepName": "Navigation",
+      "text": [
+        "let",
+        "    Source = Csv.Document(File.Contents(\"C:\\Users\\zubai\\Documents\\OneDrive_1_11-24-2024\\AdventureWorks Raw Data\\AdventureWorks Raw Data\\AdventureWorks Calendar Lookup.csv\"),[Delimiter=\",\", Columns=1, Encoding=1252, QuoteStyle=QuoteStyle.None]),",
+        "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+        "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"Date\", type date}}),",
+        "    #\"Inserted Day Name\" = Table.AddColumn(#\"Changed Type\", \"Day Name\", each Date.DayOfWeekName([Date]), type text),",
+        "    #\"Inserted Start of Week\" = Table.AddColumn(#\"Inserted Day Name\", \"Start of Week\", each Date.StartOfWeek([Date]), type date),",
+        "    #\"Inserted Start of Month\" = Table.AddColumn(#\"Inserted Start of Week\", \"Start of Month\", each Date.StartOfMonth([Date]), type date),",
+        "    #\"Inserted Start of Quarter\" = Table.AddColumn(#\"Inserted Start of Month\", \"Start of Quarter\", each Date.StartOfQuarter([Date]), type date),",
+        "    #\"Inserted Month Name\" = Table.AddColumn(#\"Inserted Start of Quarter\", \"Month Name\", each Date.MonthName([Start of Month]), type text),",
+        "    #\"Inserted Start of Year\" = Table.AddColumn(#\"Inserted Month Name\", \"Start of Year\", each Date.StartOfYear([Date]), type date)",
+        "in",
+        "    #\"Inserted Start of Year\""
+      ],
+      "isDirectQuery": false,
+      "lastLoadedAsTableFormulaText": "{\"IncludesReferencedQueries\":false,\"RootFormulaText\":\"let\\n    Source = Csv.Document(File.Contents(\\\"C:\\\\Users\\\\zubai\\\\Documents\\\\OneDrive_1_11-24-2024\\\\AdventureWorks Raw Data\\\\AdventureWorks Raw Data\\\\AdventureWorks Calendar Lookup.csv\\\"),[Delimiter=\\\",\\\", Columns=1, Encoding=1252, QuoteStyle=QuoteStyle.None]),\\n    #\\\"Promoted Headers\\\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\\n    #\\\"Changed Type\\\" = Table.TransformColumnTypes(#\\\"Promoted Headers\\\",{{\\\"Date\\\", type date}}),\\n    #\\\"Inserted Day Name\\\" = Table.AddColumn(#\\\"Changed Type\\\", \\\"Day Name\\\", each Date.DayOfWeekName([Date]), type text),\\n    #\\\"Inserted Start of Week\\\" = Table.AddColumn(#\\\"Inserted Day Name\\\", \\\"Start of Week\\\", each Date.StartOfWeek([Date]), type date),\\n    #\\\"Inserted Start of Month\\\" = Table.AddColumn(#\\\"Inserted Start of Week\\\", \\\"Start of Month\\\", each Date.StartOfMonth([Date]), type date),\\n    #\\\"Inserted Start of Quarter\\\" = Table.AddColumn(#\\\"Inserted Start of Month\\\", \\\"Start of Quarter\\\", each Date.StartOfQuarter([Date]), type date),\\n    #\\\"Inserted Month Name\\\" = Table.AddColumn(#\\\"Inserted Start of Quarter\\\", \\\"Month Name\\\", each Date.MonthName([Start of Month]), type text),\\n    #\\\"Inserted Start of Year\\\" = Table.AddColumn(#\\\"Inserted Month Name\\\", \\\"Start of Year\\\", each Date.StartOfYear([Date]), type date)\\nin\\n    #\\\"Inserted Start of Year\\\"\",\"ReferencedQueriesFormulaText\":{}}",
+      "loadAsTableDisabled": false,
+      "resultType": "Table",
+      "isHidden": false
+    },
+    {
+      "name": "Sales Data",
+      "lineageTag": "5af3f80d-f3f9-478f-8a70-54160536acc7",
+      "navigationStepName": "Navigation",
+      "text": [
+        "let",
+        "    Source = Folder.Files(\"C:\\Users\\zubai\\Documents\\OneDrive_1_11-24-2024\\AdventureWorks Raw Data\\AdventureWorks Raw Data\\Sales Data\"),",
+        "    #\"Filtered Hidden Files1\" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),",
+        "    #\"Invoke Custom Function1\" = Table.AddColumn(#\"Filtered Hidden Files1\", \"Transform File\", each #\"Transform File\"([Content])),",
+        "    #\"Renamed Columns1\" = Table.RenameColumns(#\"Invoke Custom Function1\", {\"Name\", \"Source.Name\"}),",
+        "    #\"Removed Other Columns1\" = Table.SelectColumns(#\"Renamed Columns1\", {\"Source.Name\", \"Transform File\"}),",
+        "    #\"Expanded Table Column1\" = Table.ExpandTableColumn(#\"Removed Other Columns1\", \"Transform File\", Table.ColumnNames(#\"Transform File\"(#\"Sample File\"))),",
+        "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Expanded Table Column1\",{{\"Source.Name\", type text}, {\"OrderDate\", type date}, {\"StockDate\", type date}, {\"OrderNumber\", type text}, {\"ProductKey\", Int64.Type}, {\"CustomerKey\", Int64.Type}, {\"TerritoryKey\", Int64.Type}, {\"OrderLineItem\", Int64.Type}, {\"OrderQuantity\", Int64.Type}}),",
+        "    #\"Removed Columns\" = Table.RemoveColumns(#\"Changed Type\",{\"Source.Name\"})",
+        "in",
+        "    #\"Removed Columns\""
+      ],
+      "isDirectQuery": false,
+      "lastLoadedAsTableFormulaText": "{\"IncludesReferencedQueries\":false,\"RootFormulaText\":\"let\\n    Source = Folder.Files(\\\"C:\\\\Users\\\\zubai\\\\Documents\\\\OneDrive_1_11-24-2024\\\\AdventureWorks Raw Data\\\\AdventureWorks Raw Data\\\\Sales Data\\\"),\\n    #\\\"Filtered Hidden Files1\\\" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),\\n    #\\\"Invoke Custom Function1\\\" = Table.AddColumn(#\\\"Filtered Hidden Files1\\\", \\\"Transform File\\\", each #\\\"Transform File\\\"([Content])),\\n    #\\\"Renamed Columns1\\\" = Table.RenameColumns(#\\\"Invoke Custom Function1\\\", {\\\"Name\\\", \\\"Source.Name\\\"}),\\n    #\\\"Removed Other Columns1\\\" = Table.SelectColumns(#\\\"Renamed Columns1\\\", {\\\"Source.Name\\\", \\\"Transform File\\\"}),\\n    #\\\"Expanded Table Column1\\\" = Table.ExpandTableColumn(#\\\"Removed Other Columns1\\\", \\\"Transform File\\\", Table.ColumnNames(#\\\"Transform File\\\"(#\\\"Sample File\\\"))),\\n    #\\\"Changed Type\\\" = Table.TransformColumnTypes(#\\\"Expanded Table Column1\\\",{{\\\"Source.Name\\\", type text}, {\\\"OrderDate\\\", type date}, {\\\"StockDate\\\", type date}, {\\\"OrderNumber\\\", type text}, {\\\"ProductKey\\\", Int64.Type}, {\\\"CustomerKey\\\", Int64.Type}, {\\\"TerritoryKey\\\", Int64.Type}, {\\\"OrderLineItem\\\", Int64.Type}, {\\\"OrderQuantity\\\", Int64.Type}}),\\n    #\\\"Removed Columns\\\" = Table.RemoveColumns(#\\\"Changed Type\\\",{\\\"Source.Name\\\"})\\nin\\n    #\\\"Removed Columns\\\"\",\"ReferencedQueriesFormulaText\":{}}",
+      "loadAsTableDisabled": false,
+      "resultType": "Table",
+      "isHidden": false
+    },
+    {
+      "name": "Sample File",
+      "lineageTag": "a2d35b97-ad1c-4b08-a780-9ba692440c90",
+      "queryGroupId": "c07251c4-16dc-40e6-a9ab-43b9453c0920",
+      "text": [
+        "let",
+        "    Source = Folder.Files(\"C:\\Users\\zubai\\Documents\\OneDrive_1_11-24-2024\\AdventureWorks Raw Data\\AdventureWorks Raw Data\\Sales Data\"),",
+        "    Navigation1 = Source{0}[Content]",
+        "in",
+        "    Navigation1"
+      ],
+      "loadAsTableDisabled": true,
+      "resultType": "Binary",
+      "isHidden": false
+    },
+    {
+      "name": "Parameter1",
+      "lineageTag": "40a42c65-2460-4f52-9565-dd3766550431",
+      "queryGroupId": "c07251c4-16dc-40e6-a9ab-43b9453c0920",
+      "text": [
+        "#\"Sample File\" meta [IsParameterQuery=true, BinaryIdentifier=#\"Sample File\", Type=\"Binary\", IsParameterQueryRequired=true]"
+      ],
+      "loadAsTableDisabled": true,
+      "resultType": "Binary",
+      "isHidden": false
+    },
+    {
+      "name": "Transform Sample File",
+      "lineageTag": "04e51c07-4954-40cd-ba92-a866d9c2a55d",
+      "queryGroupId": "a80e2934-1597-49df-afc3-3393901d2b56",
+      "text": [
+        "let",
+        "    Source = Csv.Document(Parameter1,[Delimiter=\",\", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),",
+        "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])",
+        "in",
+        "    #\"Promoted Headers\""
+      ],
+      "loadAsTableDisabled": true,
+      "resultType": "Table",
+      "isHidden": false
+    },
+    {
+      "name": "Transform File",
+      "lineageTag": "f51084f8-bcb0-4ca9-a098-16a2e050d160",
+      "queryGroupId": "c07251c4-16dc-40e6-a9ab-43b9453c0920",
+      "text": [
+        "let",
+        "    Source = (Parameter1 as binary) => let",
+        "    Source = Csv.Document(Parameter1,[Delimiter=\",\", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),",
+        "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])",
+        "in",
+        "    #\"Promoted Headers\"",
+        "in",
+        "    Source"
+      ],
+      "loadAsTableDisabled": true,
+      "resultType": "Function",
+      "isHidden": false
+    },
+    {
+      "name": "Returns Data",
+      "lineageTag": "62503ccc-b0d7-496d-85b2-0adb73dee677",
+      "navigationStepName": "Navigation",
+      "text": [
+        "let",
+        "    Source = Csv.Document(File.Contents(\"C:\\Users\\zubai\\Documents\\OneDrive_1_11-24-2024\\AdventureWorks Raw Data\\AdventureWorks Raw Data\\AdventureWorks Returns Data.csv\"),[Delimiter=\",\", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),",
+        "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+        "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"ReturnDate\", type date}, {\"TerritoryKey\", Int64.Type}, {\"ProductKey\", Int64.Type}, {\"ReturnQuantity\", Int64.Type}})",
+        "in",
+        "    #\"Changed Type\""
+      ],
+      "isDirectQuery": false,
+      "lastLoadedAsTableFormulaText": "{\"IncludesReferencedQueries\":false,\"RootFormulaText\":\"let\\n    Source = Csv.Document(File.Contents(\\\"C:\\\\Users\\\\zubai\\\\Documents\\\\OneDrive_1_11-24-2024\\\\AdventureWorks Raw Data\\\\AdventureWorks Raw Data\\\\AdventureWorks Returns Data.csv\\\"),[Delimiter=\\\",\\\", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),\\n    #\\\"Promoted Headers\\\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\\n    #\\\"Changed Type\\\" = Table.TransformColumnTypes(#\\\"Promoted Headers\\\",{{\\\"ReturnDate\\\", type date}, {\\\"TerritoryKey\\\", Int64.Type}, {\\\"ProductKey\\\", Int64.Type}, {\\\"ReturnQuantity\\\", Int64.Type}})\\nin\\n    #\\\"Changed Type\\\"\",\"ReferencedQueriesFormulaText\":{}}",
+      "loadAsTableDisabled": false,
+      "resultType": "Table",
+      "isHidden": false
+    },
+    {
+      "name": "Measure Table",
+      "lineageTag": "6b535c96-233a-4f29-a68a-34a76dec4b57",
+      "text": [
+        "let",
+        "    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText(\"i44FAA==\", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),",
+        "    #\"Changed Type\" = Table.TransformColumnTypes(Source,{{\"Column1\", type text}}),",
+        "    #\"Removed Columns\" = Table.RemoveColumns(#\"Changed Type\",{\"Column1\"})",
+        "in",
+        "    #\"Removed Columns\""
+      ],
+      "isDirectQuery": false,
+      "lastLoadedAsTableFormulaText": "{\"IncludesReferencedQueries\":false,\"RootFormulaText\":\"let\\n    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText(\\\"i44FAA==\\\", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),\\n    #\\\"Changed Type\\\" = Table.TransformColumnTypes(Source,{{\\\"Column1\\\", type text}}),\\n    #\\\"Removed Columns\\\" = Table.RemoveColumns(#\\\"Changed Type\\\",{\\\"Column1\\\"})\\nin\\n    #\\\"Removed Columns\\\"\",\"ReferencedQueriesFormulaText\":{}}",
+      "loadAsTableDisabled": false,
+      "resultType": "Table",
+      "isHidden": false
+    }
+  ],
+  "queryGroups": [
+    {
+      "name": "Transform File from Sales Data",
+      "id": "a80e2934-1597-49df-afc3-3393901d2b56",
+      "description": ""
+    },
+    {
+      "name": "Helper Queries",
+      "id": "c07251c4-16dc-40e6-a9ab-43b9453c0920",
+      "description": "",
+      "parentId": "a80e2934-1597-49df-afc3-3393901d2b56"
+    }
+  ],
+  "culture": "en-US",
+  "firewallEnabled": true
+}

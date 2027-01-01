@@ -1,0 +1,45 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "e2c06aaa8ea5423fe31e",
+  "displayName": "Exec Dashboard",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "7e9f20d2cbc1d6a52b6b",
+      "target": "a4674fb568e03b130516",
+      "type": "NoFilter"
+    },
+    {
+      "source": "7e9f20d2cbc1d6a52b6b",
+      "target": "2621837b1220ceabe349",
+      "type": "NoFilter"
+    },
+    {
+      "source": "7e9f20d2cbc1d6a52b6b",
+      "target": "8c0dde4c79575a69ddb7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "7e9f20d2cbc1d6a52b6b",
+      "target": "7acdeddbd0679d24d0cd",
+      "type": "DataFilter"
+    },
+    {
+      "source": "40f2eeea047e8804b082",
+      "target": "043f6ce1037d0603d920",
+      "type": "NoFilter"
+    },
+    {
+      "source": "40f2eeea047e8804b082",
+      "target": "814f5ce0b0e60c08d3bb",
+      "type": "NoFilter"
+    },
+    {
+      "source": "40f2eeea047e8804b082",
+      "target": "7acdeddbd0679d24d0cd",
+      "type": "NoFilter"
+    }
+  ]
+}

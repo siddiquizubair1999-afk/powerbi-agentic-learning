@@ -1,0 +1,164 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.5.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY24SU10",
+      "reportVersionAtImport": {
+        "visual": "1.8.96",
+        "report": "2.0.96",
+        "page": "1.3.96"
+      },
+      "type": "SharedResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "visible": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY24SU10",
+          "path": "BaseThemes/CY24SU10.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "AdventureWorks_Logo9450452032447807.png",
+          "path": "AdventureWorks_Logo9450452032447807.png",
+          "type": "Image"
+        },
+        {
+          "name": "Customer_Icon_Blue0865906148480744.png",
+          "path": "Customer_Icon_Blue0865906148480744.png",
+          "type": "Image"
+        },
+        {
+          "name": "Customer_Icon_Blue9220945351947518.png",
+          "path": "Customer_Icon_Blue9220945351947518.png",
+          "type": "Image"
+        },
+        {
+          "name": "Customer_Icon8894333211828713.png",
+          "path": "Customer_Icon8894333211828713.png",
+          "type": "Image"
+        },
+        {
+          "name": "Dashboard_Icon_Blue737366140840702.png",
+          "path": "Dashboard_Icon_Blue737366140840702.png",
+          "type": "Image"
+        },
+        {
+          "name": "Dashboard_Icon_Blue7419132071925691.png",
+          "path": "Dashboard_Icon_Blue7419132071925691.png",
+          "type": "Image"
+        },
+        {
+          "name": "Dashboard_Icon5487782107895645.png",
+          "path": "Dashboard_Icon5487782107895645.png",
+          "type": "Image"
+        },
+        {
+          "name": "Filter_Icon_Blue11389341024993205.png",
+          "path": "Filter_Icon_Blue11389341024993205.png",
+          "type": "Image"
+        },
+        {
+          "name": "Filter_Icon_Blue7905187925903909.png",
+          "path": "Filter_Icon_Blue7905187925903909.png",
+          "type": "Image"
+        },
+        {
+          "name": "Filter_Icon30445952684234245.png",
+          "path": "Filter_Icon30445952684234245.png",
+          "type": "Image"
+        },
+        {
+          "name": "Map_Icon_Blue2842488516550661.png",
+          "path": "Map_Icon_Blue2842488516550661.png",
+          "type": "Image"
+        },
+        {
+          "name": "Map_Icon_Blue8038879771487482.png",
+          "path": "Map_Icon_Blue8038879771487482.png",
+          "type": "Image"
+        },
+        {
+          "name": "Map_Icon3875795883970381.png",
+          "path": "Map_Icon3875795883970381.png",
+          "type": "Image"
+        },
+        {
+          "name": "Product_Icon_Blue19492284576029428.png",
+          "path": "Product_Icon_Blue19492284576029428.png",
+          "type": "Image"
+        },
+        {
+          "name": "Product_Icon_Blue9295955928755484.png",
+          "path": "Product_Icon_Blue9295955928755484.png",
+          "type": "Image"
+        },
+        {
+          "name": "Product_Icon6015968297495513.png",
+          "path": "Product_Icon6015968297495513.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  },
+  "slowDataSourceSettings": {
+    "isCrossHighlightingDisabled": false,
+    "isSlicerSelectionsButtonEnabled": false,
+    "isFilterSelectionsButtonEnabled": false,
+    "isFieldWellButtonEnabled": false,
+    "isApplyAllButtonEnabled": false
+  },
+  "linguisticSchemaSyncVersion": 2
+}
